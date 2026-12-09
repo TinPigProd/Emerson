@@ -4,6 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>People Hub: Onboarding</title>
+<meta name="claude:search" content="A prototype onboarding hub for new hires with a 90-day checklist, progress tracking, and role-based views for the new hire, manager, and mentor. Users complete tasks that trigger mentor notifications in Teams. Resembles a corporate HR onboarding portal."/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
@@ -187,6 +188,14 @@ html,body{min-height:100%;background:var(--bg)}
 .btn-sec{flex:1;padding:9px;border:1px solid var(--border);border-radius:8px;background:white;font-size:13px;cursor:pointer;color:var(--text-3);font-family:inherit}
 .btn-pri{flex:2;padding:9px;border:none;border-radius:8px;background:var(--navy);color:white;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
 
+.tour-hl{outline:3px solid var(--navy2);outline-offset:4px;border-radius:10px;position:relative;z-index:450;transition:outline-color 0.2s}
+.tour-tip{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:min(440px,92vw);background:white;border:1px solid var(--border);border-top:3px solid var(--navy2);border-radius:12px;padding:16px 18px;box-shadow:0 8px 28px rgba(0,0,0,0.15);z-index:600;display:none}
+.tour-count{font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.6px}
+.tour-title{font-size:15px;font-weight:600;color:var(--text);margin-top:4px}
+.tour-text{font-size:13px;color:var(--text-2);line-height:1.55;margin-top:6px}
+.tour-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.tour-actions button{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;border:1px solid var(--border);background:white;color:var(--text-2)}
+.tour-actions button.primary{background:var(--navy);color:white;border-color:var(--navy)}
 .view-panel{display:none}
 .view-panel.active{display:block}
 
@@ -463,9 +472,21 @@ html,body{min-height:100%;background:var(--bg)}
       <p style="font-size:12px;color:var(--text-3);margin-top:6px"> Lal Karsanbhai, CEO</p>
       <div class="modal-actions">
         <button class="btn-sec" onclick="document.getElementById('ceo-modal').style.display='none'">Skip tour</button>
-        <button class="btn-pri" onclick="document.getElementById('ceo-modal').style.display='none'">Start site tour →</button>
+        <button class="btn-pri" onclick="startTour()">Start site tour →</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Site tour tooltip -->
+<div class="tour-tip" id="tour-tip" role="dialog" aria-live="polite">
+  <div class="tour-count" id="tour-count"></div>
+  <div class="tour-title" id="tour-title"></div>
+  <div class="tour-text" id="tour-text"></div>
+  <div class="tour-actions">
+    <button onclick="endTour()">End tour</button>
+    <button onclick="tourStep(-1)" id="tour-prev">Back</button>
+    <button class="primary" onclick="tourStep(1)" id="tour-next">Next →</button>
   </div>
 </div>
 
@@ -625,6 +646,48 @@ function simulateTrigger(){
   thread.appendChild(m);
   document.getElementById('toast-body').textContent='Jordan completed "Review Company Operating Model". Marcus has been notified via Teams.';
   showToast();
+}
+
+const TOUR=[
+  {sel:'.hero',title:'Your onboarding at a glance',text:'See your day count and current phase at the top of the page.'},
+  {sel:'.sidebar',title:'Navigation and progress',text:'Move between guidance, your checklist, your team, and resources. Phase progress is shown below the menu.'},
+  {sel:'#today-tasks-list',title:'Up next for you',text:'Today\'s tasks. Tasks marked "triggers mentor" notify Marcus in Teams when you complete them.'},
+  {sel:'#checklist-body',title:'Your full checklist',text:'Expand any phase to see every task. Click a task to mark it complete.'}
+];
+let tourIdx=0;
+function startTour(){
+  document.getElementById('ceo-modal').style.display='none';
+  document.getElementById('tour-tip').style.display='block';
+  tourIdx=0;showTourStep(1);
+}
+function endTour(){
+  document.getElementById('tour-tip').style.display='none';
+  document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));
+}
+function tourStep(dir){
+  const next=tourIdx+dir;
+  if(next<0)return;
+  if(next>=TOUR.length){endTour();return;}
+  showTourStep(dir,next);
+}
+function showTourStep(dir,target){
+  if(target!==undefined)tourIdx=target;
+  const s=TOUR[tourIdx];
+  const el=document.querySelector(s.sel);
+  if(!el||!el.offsetParent){
+    const step=dir||1;
+    const nxt=tourIdx+step;
+    if(nxt<0||nxt>=TOUR.length){endTour();return;}
+    tourIdx=nxt;return showTourStep(step);
+  }
+  document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));
+  el.classList.add('tour-hl');
+  el.scrollIntoView({block:'center',behavior:'smooth'});
+  document.getElementById('tour-count').textContent='Step '+(tourIdx+1)+' of '+TOUR.length;
+  document.getElementById('tour-title').textContent=s.title;
+  document.getElementById('tour-text').textContent=s.text;
+  document.getElementById('tour-prev').style.visibility=tourIdx===0?'hidden':'visible';
+  document.getElementById('tour-next').textContent=tourIdx===TOUR.length-1?'Finish':'Next →';
 }
 
 renderTodayTasks();renderChecklist();updateProgress();
