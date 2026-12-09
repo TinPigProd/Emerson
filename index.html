@@ -3,720 +3,694 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>LDD Demo Space</title>
+<title>People Hub: Onboarding</title>
+<meta name="claude:search" content="A prototype onboarding hub for new hires with a 90-day checklist, progress tracking, and role-based views for the new hire, manager, and mentor. Users complete tasks that trigger mentor notifications in Teams. Resembles a corporate HR onboarding portal."/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --navy:#003865;
-  --navy2:#004487;
-  --teal:#00796B;
-  --teal-light:#E0F2F0;
-  --teal-dark:#005A52;
-  --text:#111827;
-  --text-2:#4B5563;
-  --text-3:#9CA3AF;
-  --border:#E5E7EB;
-  --border-2:#F3F4F6;
-  --surface:#FFFFFF;
-  --bg:#F9FAFB;
-  font-family:'Inter',system-ui,sans-serif;
-  font-size:14px;
-  color:var(--text);
+  --navy:#003865;--navy2:#004487;--navy3:#002a50;
+  --teal:#00796B;--teal-light:#E0F2F0;--teal-dark:#005A52;
+  --blue-light:#E8F0F8;--blue-mid:#C5D8EE;
+  --amber:#B85C00;--amber-light:#FFF3E0;
+  --red:#A4262C;--red-light:#FDE8E8;
+  --text:#111827;--text-2:#4B5563;--text-3:#9CA3AF;
+  --border:#E5E7EB;--border-2:#F3F4F6;
+  --surface:#FFFFFF;--bg:#F9FAFB;
+  --proto-bg:#2D1B69;--proto-border:#7C5CBF;--proto-text:#C9B8F0;
+  font-family:'Inter',system-ui,sans-serif;font-size:14px;color:var(--text);
 }
 html,body{min-height:100%;background:var(--bg)}
 
-/* ── Nav ── */
-.nav{height:56px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 40px;position:sticky;top:0;z-index:50}
-.nav-logo{display:flex;align-items:center;gap:10px}
-.nav-wordmark{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--navy)}
-.nav-divider{width:1px;height:16px;background:var(--border)}
-.nav-name{font-size:14px;font-weight:600;color:var(--text)}
-.nav-tag{margin-left:auto;font-size:11px;font-weight:600;color:var(--teal);background:var(--teal-light);padding:3px 10px;border-radius:20px}
+/* ── App nav ── */
+.app-nav{height:52px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px;position:sticky;top:0;z-index:100}
+.app-back{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-3);text-decoration:none;transition:color 0.15s}
+.app-back:hover{color:var(--text)}
+.app-nav-divider{width:1px;height:16px;background:var(--border)}
+.app-nav-title{font-size:14px;font-weight:600;color:var(--text)}
+.app-nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.app-avatar{width:30px;height:30px;border-radius:50%;background:var(--navy2);color:white;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+
+/* ── Proto banner ── */
+.proto-banner{background:var(--proto-bg);border-bottom:1px solid var(--proto-border);padding:7px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.proto-label{display:inline-flex;align-items:center;gap:5px;background:var(--proto-border);color:white;font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;padding:3px 8px;border-radius:4px;flex-shrink:0}
+.proto-msg{font-size:12px;color:var(--proto-text)}
+.proto-msg strong{color:white}
+.proto-views{display:flex;gap:6px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.proto-view-label{font-size:11px;color:var(--proto-text)}
+.proto-btn{padding:4px 12px;border-radius:4px;font-size:12px;font-weight:600;border:1px solid var(--proto-border);background:transparent;color:var(--proto-text);cursor:pointer;transition:all 0.15s}
+.proto-btn.active{background:white;color:var(--proto-bg);border-color:white}
+.proto-btn:hover:not(.active){background:rgba(255,255,255,0.1);color:white}
 
 /* ── Hero ── */
-.hero{padding:80px 40px 72px;max-width:760px;margin:0 auto;text-align:center}
-.hero-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
-.hero-title{font-size:44px;font-weight:700;color:var(--text);letter-spacing:-1.5px;line-height:1.1;margin-bottom:18px}
-.hero-title em{font-style:normal;color:var(--navy)}
-.hero-sub{font-size:17px;color:var(--text-2);line-height:1.7;max-width:520px;margin:0 auto 32px}
-.hero-cta{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:white;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;transition:background 0.15s}
-.hero-cta:hover{background:var(--navy2)}
-.hero-note{font-size:12px;color:var(--text-3);margin-top:14px}
+.hero{background:var(--navy);padding:32px 24px 30px;display:flex;align-items:center;gap:20px}
+.hero-avatar{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:white;flex-shrink:0}
+.hero-text h1{font-size:22px;font-weight:700;color:white;letter-spacing:-0.3px}
+.hero-text p{font-size:13px;color:rgba(255,255,255,0.6);margin-top:3px}
+.hero-right{margin-left:auto;text-align:right}
+.hero-day{font-size:36px;font-weight:700;color:white;line-height:1}
+.hero-day-label{font-size:11px;color:rgba(255,255,255,0.5)}
+.hero-phase-chip{display:inline-block;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,0.15);color:white;font-size:11px;font-weight:600;margin-top:5px}
 
-/* ── How it works ── */
-.how{background:white;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:56px 40px}
-.how-inner{max-width:900px;margin:0 auto}
-.section-label{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
-.section-title{font-size:26px;font-weight:700;color:var(--text);letter-spacing:-0.5px;margin-bottom:36px}
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-@media(max-width:640px){.how-grid{grid-template-columns:1fr}}
-.how-step{display:flex;flex-direction:column;gap:10px}
-.how-step-num{font-size:28px;font-weight:700;color:var(--border);line-height:1;font-variant-numeric:tabular-nums}
-.how-step-title{font-size:15px;font-weight:600;color:var(--text)}
-.how-step-desc{font-size:13px;color:var(--text-2);line-height:1.7}
+/* ── Layout ── */
+.app-body{display:flex;min-height:0}
+.sidebar{width:240px;background:white;border-right:1px solid var(--border);padding:20px 0;flex-shrink:0;overflow-y:auto}
+.main{flex:1;padding:24px;overflow-y:auto;min-width:0}
 
-/* ── Demos ── */
-.demos{padding:56px 40px 80px;max-width:900px;margin:0 auto}
-.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:640px){.demo-grid{grid-template-columns:1fr}}
+/* Sidebar */
+.sb-section{margin-bottom:4px}
+.sb-label{font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.7px;padding:4px 16px 6px}
+.sb-link{display:flex;align-items:center;gap:9px;padding:8px 16px;font-size:13px;color:var(--text-2);cursor:pointer;transition:background 0.1s;text-decoration:none}
+.sb-link:hover{background:var(--bg)}
+.sb-link.active{background:var(--blue-light);color:var(--navy2);font-weight:600}
+.sb-link i{font-size:15px;opacity:0.6}
+.sb-link.active i{opacity:1}
+.sb-divider{height:1px;background:var(--border);margin:8px 16px}
 
-.demo-card{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:border-color 0.2s,transform 0.15s;min-height:420px}
-.demo-card:hover{border-color:var(--navy2);transform:translateY(-2px)}
-.demo-card.placeholder{border-style:dashed;cursor:default}
-.demo-card.placeholder:hover{border-color:var(--border);transform:none}
+/* Phase nav */
+.phase-item{display:flex;align-items:center;gap:9px;padding:5px 16px;font-size:12px;color:var(--text-3)}
+.phase-item.done{opacity:0.5}
+.phase-item.done .pi-label{text-decoration:line-through}
+.phase-item.current{color:var(--navy2);font-weight:600}
+.pi-dot{width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0}
+.pi-dot.done{background:var(--teal)}
+.pi-dot.current{background:var(--navy2);width:10px;height:10px}
 
-/* Thumbnails */
-.demo-thumb{height:160px;overflow:hidden;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center}
-.thumb-onboard{background:#003865}
-.thumb-rlp{background:#004487}
-.thumb-feedback{background:#003865;padding:0}
-.thumb-merco{background:#1B2552;padding:0}
-.thumb-placeholder{background:var(--bg);border-bottom:1px solid var(--border)}
+/* Progress */
+.progress-block{padding:10px 16px}
+.donut-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.donut-pct{font-size:22px;font-weight:700;color:var(--navy2);line-height:1}
+.donut-sub{font-size:11px;color:var(--text-3)}
+.pbar-row{margin-bottom:7px}
+.pbar-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--text-3);margin-bottom:3px}
+.pbar-track{height:4px;background:var(--border-2);border-radius:2px;overflow:hidden}
+.pbar-fill{height:100%;background:var(--navy2);border-radius:2px;transition:width 0.4s}
+.pbar-fill.done{background:var(--teal)}
 
-/* Split feedback thumb */
-.t-split{display:flex;width:88%;height:110px;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.2)}
-.t-split-l{width:42%;background:#003865;padding:8px;display:flex;flex-direction:column;gap:4px}
-.t-split-r{flex:1;background:#F5F6F8;padding:8px;display:flex;flex-direction:column;gap:5px}
-.t-f-title{font-size:9px;font-weight:700;color:white;line-height:1.2}
-.t-f-input{height:14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:3px}
-.t-f-chip-row{display:flex;gap:2px}
-.t-f-chip{padding:1px 4px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:2px;font-size:6px;color:rgba(255,255,255,0.4)}
-.t-f-chip.s{background:#00796B;border-color:#00796B;color:white}
-.t-f-btn{height:12px;background:#00796B;border-radius:2px;margin-top:auto}
-.t-r-item{background:white;border:1px solid #E8E9EC;border-radius:3px;border-left-width:2px;padding:4px 5px}
-.t-r-tag{height:5px;border-radius:1px;margin-bottom:3px}
-.t-r-line{height:2px;background:#E5E7EB;border-radius:1px;margin-bottom:2px}
+/* Cards */
+.card{background:white;border:1px solid var(--border);border-radius:10px;margin-bottom:16px;overflow:hidden}
+.card-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border)}
+.card-title{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.card-title i{font-size:15px;color:var(--navy2)}
+.card-body{padding:16px 18px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
 
-/* Card body */
-.demo-card-body{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
-.demo-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:0.3px;text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-bottom:12px;width:fit-content}
-.tag-onboard{background:#E8F0F8;color:#004487}
-.tag-rlp{background:var(--teal-light);color:var(--teal-dark)}
-.tag-talent{background:#E0F2F0;color:#005A52}
-.tag-course{background:#EDE9FE;color:#4C1D95}
-.tag-case{background:#E8F0F8;color:#1B2552}
-.tag-coming{background:var(--bg);color:var(--text-3);border:1px solid var(--border)}
+/* Tasks */
+.task-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:border-color 0.15s;margin-bottom:8px}
+.task-item:last-child{margin-bottom:0}
+.task-item:hover{border-color:var(--blue-mid)}
+.task-item.done{opacity:0.6}
+.task-item.done .task-name{text-decoration:line-through}
+.task-check{width:17px;height:17px;border:1.5px solid var(--border);border-radius:4px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;transition:all 0.2s}
+.task-check.checked{background:var(--teal);border-color:var(--teal);color:white}
+.task-name{font-size:13px;color:var(--text);line-height:1.4}
+.task-meta{display:flex;align-items:center;gap:5px;margin-top:3px;flex-wrap:wrap}
+.trigger-tag{font-size:10px;padding:1px 7px;border-radius:10px;background:var(--amber-light);color:var(--amber);font-weight:600;display:flex;align-items:center;gap:3px}
+.deadline-tag{font-size:10px;padding:1px 7px;border-radius:10px;background:var(--red-light);color:var(--red);font-weight:600}
 
-.demo-card-title{font-size:16px;font-weight:700;color:var(--text);letter-spacing:-0.3px;margin-bottom:6px}
-.demo-card-desc{font-size:13px;color:var(--text-2);line-height:1.65;margin-bottom:14px}
-.demo-features{display:flex;flex-direction:column;gap:5px;margin-bottom:18px;flex:1}
-.demo-feature{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-2)}
-.demo-feature i{font-size:13px;color:var(--teal);flex-shrink:0;margin-top:1px}
+/* People cards */
+.person-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.person-avatar{width:38px;height:38px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white}
+.person-name{font-size:13px;font-weight:600;color:var(--text)}
+.person-role{font-size:11px;color:var(--text-3)}
+.person-rel{font-size:12px;color:var(--text-2);margin-bottom:10px;line-height:1.55}
+.action-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--navy2);font-weight:600;padding:5px 10px;border:1px solid var(--blue-mid);border-radius:6px;cursor:pointer;transition:all 0.15s;text-decoration:none}
+.action-link:hover{background:var(--navy2);color:white;border-color:var(--navy2)}
 
-.demo-card-footer{border-top:1px solid var(--border);margin:0 -22px;padding:12px 22px 0;display:flex;align-items:center;justify-content:space-between}
-.demo-views{display:flex;gap:4px;flex-wrap:wrap}
-.view-chip{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--bg);color:var(--text-3);border:1px solid var(--border)}
-.launch-btn{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:white;background:var(--navy);padding:7px 14px;border-radius:6px;text-decoration:none;transition:background 0.15s}
-.launch-btn:hover{background:var(--navy2)}
-.launch-btn-ghost{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--text-3);background:var(--bg);padding:7px 14px;border-radius:6px;border:1px solid var(--border);cursor:default}
+/* Checklist */
+.phase-group{border-bottom:1px solid var(--border)}
+.phase-group:last-child{border-bottom:none}
+.phase-toggle{display:flex;align-items:center;gap:10px;padding:12px 18px;cursor:pointer;user-select:none;transition:background 0.1s}
+.phase-toggle:hover{background:var(--bg)}
+.phase-pip{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.phase-toggle-label{font-size:13px;font-weight:600;color:var(--text);flex:1}
+.phase-count{font-size:11px;color:var(--text-3);margin-right:6px}
+.phase-arrow{font-size:13px;color:var(--text-3);transition:transform 0.2s;display:inline-block}
+.phase-arrow.open{transform:rotate(90deg)}
+.phase-tasks{padding:0 18px 10px;display:none}
+.phase-tasks.open{display:block}
+.checklist-task{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.checklist-task:last-child{border-bottom:none}
+.checklist-task.done .task-name{text-decoration:line-through;color:var(--text-3)}
 
-/* ── About ── */
-.about{background:var(--navy);padding:56px 40px}
-.about-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-@media(max-width:640px){.about-inner{grid-template-columns:1fr}}
-.about-label{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:12px}
-.about-title{font-size:26px;font-weight:700;color:white;letter-spacing:-0.5px;line-height:1.3;margin-bottom:16px}
-.about-text{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.75}
-.about-text+.about-text{margin-top:12px}
-.about-right{display:flex;flex-direction:column;gap:16px;padding-top:8px}
-.about-item{display:flex;gap:12px;align-items:flex-start}
-.about-item-icon{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.5);font-size:15px;flex-shrink:0}
-.about-item-title{font-size:13px;font-weight:600;color:white;margin-bottom:3px}
-.about-item-desc{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6}
+/* Manager/Mentor views */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat-box{background:white;border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.stat-num{font-size:28px;font-weight:700;color:var(--navy2);line-height:1}
+.stat-label{font-size:11px;color:var(--text-3);margin-top:3px}
+.alert-item{display:flex;align-items:flex-start;gap:12px;background:white;border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:8px}
+.alert-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.alert-dot.done{background:var(--teal)}
+.alert-dot.pending{background:var(--amber)}
+.alert-title{font-size:13px;font-weight:600;color:var(--text)}
+.alert-sub{font-size:12px;color:var(--text-3);margin-top:2px}
+.nudge-card{background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:8px;padding:13px 15px;margin-bottom:8px}
+.nudge-timing{font-size:10px;color:var(--navy2);font-weight:700;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:5px}
+.nudge-q{font-size:13px;color:var(--text);line-height:1.6}
+.ai-chip{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:2px 8px;border-radius:10px;background:var(--border-2);color:var(--text-3);margin-top:7px;font-weight:500}
 
-/* ── Footer ── */
-.footer{padding:24px 40px;background:white;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.footer-left{font-size:12px;color:var(--text-3)}
-.footer-right{display:flex;gap:8px;align-items:center}
-.footer-chip{font-size:10px;font-weight:600;color:var(--text-3);background:var(--bg);padding:3px 8px;border-radius:4px;border:1px solid var(--border)}
+/* Teams sim */
+.teams-sim{background:#1A1D21;border-radius:10px;padding:16px}
+.teams-hdr{color:#868D96;font-size:11px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #2C2F35}
+.teams-msg{display:flex;gap:10px;margin-bottom:14px}
+.teams-av{width:32px;height:32px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white}
+.teams-name{font-size:13px;font-weight:700;color:#D9D9D9}
+.teams-time{font-size:11px;color:#868D96;margin-left:6px}
+.teams-body{font-size:13px;color:#B9BBBE;line-height:1.5;margin-top:3px}
+.teams-body strong{color:#D9D9D9;font-weight:600}
+.teams-body ul{padding-left:16px;margin-top:6px}
+.teams-body li{margin-bottom:4px}
+.trigger-pend{background:#2C2F35;border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:10px 14px;margin-bottom:10px}
+.tp-label{font-size:10px;color:var(--amber);font-weight:700;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px}
+.tp-text{font-size:12px;color:#868D96;line-height:1.5}
+.sim-btn{background:var(--navy2);color:white;border:none;padding:7px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;margin-top:10px;transition:background 0.15s;font-family:inherit}
+.sim-btn:hover{background:var(--navy)}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:white;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:10px;padding:12px 16px;max-width:300px;z-index:999;display:none;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+.toast.show{display:block;animation:tin 0.25s ease}
+@keyframes tin{from{transform:translateX(12px);opacity:0}to{transform:translateX(0);opacity:1}}
+.toast-title{font-size:13px;font-weight:600;color:var(--teal);margin-bottom:3px}
+.toast-body{font-size:12px;color:var(--text-2);line-height:1.4}
+.toast-link{font-size:12px;color:var(--navy2);font-weight:600;cursor:pointer;margin-top:7px;display:block}
+
+/* CEO modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:500;display:flex;align-items:center;justify-content:center}
+.modal-box{background:white;border-radius:14px;max-width:480px;width:92%;overflow:hidden;border:1px solid var(--border)}
+.modal-header{background:var(--navy);padding:22px 26px}
+.modal-eyebrow{font-size:10px;color:rgba(255,255,255,0.5);font-weight:700;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:6px}
+.modal-header h2{font-size:20px;font-weight:700;color:white}
+.modal-body{padding:22px 26px}
+.modal-body p{font-size:13px;line-height:1.7;color:var(--text-2);margin-top:10px}
+.modal-body p:first-child{margin-top:0}
+.modal-actions{display:flex;gap:10px;margin-top:18px}
+.btn-sec{flex:1;padding:9px;border:1px solid var(--border);border-radius:8px;background:white;font-size:13px;cursor:pointer;color:var(--text-3);font-family:inherit}
+.btn-pri{flex:2;padding:9px;border:none;border-radius:8px;background:var(--navy);color:white;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+
+.tour-hl{outline:3px solid var(--navy2);outline-offset:4px;border-radius:10px;position:relative;z-index:450;transition:outline-color 0.2s}
+.tour-tip{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:min(440px,92vw);background:white;border:1px solid var(--border);border-top:3px solid var(--navy2);border-radius:12px;padding:16px 18px;box-shadow:0 8px 28px rgba(0,0,0,0.15);z-index:600;display:none}
+.tour-count{font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.6px}
+.tour-title{font-size:15px;font-weight:600;color:var(--text);margin-top:4px}
+.tour-text{font-size:13px;color:var(--text-2);line-height:1.55;margin-top:6px}
+.tour-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.tour-actions button{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;border:1px solid var(--border);background:white;color:var(--text-2)}
+.tour-actions button.primary{background:var(--navy);color:white;border-color:var(--navy)}
+.view-panel{display:none}
+.view-panel.active{display:block}
+
+/* Deploy list */
+.deploy-list{padding:4px 0}
+.deploy-item{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:11px;color:var(--text-3);border-bottom:1px solid var(--border)}
+.deploy-item:last-child{border-bottom:none}
+.deploy-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0}
 </style>
 </head>
 <body>
 
-<!-- Nav -->
-<div class="nav">
-  <div class="nav-logo">
-    <span class="nav-wordmark">LDD</span>
-    <div class="nav-divider"></div>
-    <span class="nav-name">Demo Space</span>
+<!-- App Nav -->
+<div class="app-nav">
+  <a class="app-back" href="index.html"><i class="ti ti-arrow-left" style="font-size:12px"></i> LDD Demo Space</a>
+  <div class="app-nav-divider"></div>
+  <div class="app-nav-title">People Hub: Onboarding</div>
+  <div class="app-nav-right">
+    <div class="app-avatar">JP</div>
   </div>
-  <div class="nav-tag">Design previews</div>
+</div>
+
+<!-- Proto banner -->
+<div class="proto-banner">
+  <div class="proto-label"><i class="ti ti-flask" style="font-size:10px"></i> Prototype</div>
+  <span class="proto-msg">View toggle is a <strong>design preview only</strong>. In production, each person sees only their own view based on permissions.</span>
+  <div class="proto-views">
+    <span class="proto-view-label">View as:</span>
+    <button class="proto-btn active" onclick="switchView('new-hire',this)">Jordan (New Hire)</button>
+    <button class="proto-btn" onclick="switchView('manager',this)">Sarah (Manager)</button>
+    <button class="proto-btn" onclick="switchView('mentor',this)">Marcus (Mentor)</button>
+  </div>
 </div>
 
 <!-- Hero -->
 <div class="hero">
-  <div class="hero-label">Learning &amp; Development</div>
-  <div class="hero-title">See what we're<br><em>building.</em></div>
-  <div class="hero-sub">Interactive prototypes for review and feedback before production development begins.</div>
-  <a href="#demos" class="hero-cta">Explore the demos</a>
-  <div class="hero-note">No login required · Works in any browser · All demos are interactive</div>
-</div>
-
-<!-- How it works -->
-<div class="how">
-  <div class="how-inner">
-    <div class="section-label">How to use this space</div>
-    <div class="section-title">You got a link. Here's what to do next.</div>
-    <div class="how-grid">
-      <div class="how-step">
-        <div class="how-step-num">01</div>
-        <div class="how-step-title">Pick a demo below</div>
-        <div class="how-step-desc">Each card describes demo function. Choose any experience to begin. No downloads or logins required.</div>
-      </div>
-      <div class="how-step">
-        <div class="how-step-num">02</div>
-        <div class="how-step-title">Interact with everything</div>
-        <div class="how-step-desc">Each experience is fully interactive. Complete tasks, switch between role views, run feedback, and click through course modules.</div>
-      </div>
-      <div class="how-step">
-        <div class="how-step-num">03</div>
-        <div class="how-step-title">Tell us what you think</div>
-        <div class="how-step-desc">Feedback is appreciated. Tell us what's working, what's falling flat, and what's missing.</div>
-      </div>
-    </div>
+  <div class="hero-avatar">J</div>
+  <div class="hero-text">
+    <h1>Good morning, Jordan.</h1>
+    <p>Day 12 of your onboarding. Here's what's on your plate today.</p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-day">12</div>
+    <div class="hero-day-label">Day</div>
+    <div class="hero-phase-chip">First 30 Days</div>
   </div>
 </div>
 
-<!-- Demos -->
-<div class="demos" id="demos">
-  <div class="section-label" style="margin-bottom:8px">Live demos</div>
-  <div class="section-title">Five experiences to explore.</div>
+<!-- Body -->
+<div class="app-body">
 
-  <div class="demo-grid">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sb-section">
+      <div class="sb-label">Navigation</div>
+      <a class="sb-link active"><i class="ti ti-home"></i> Today's guidance</a>
+      <a class="sb-link"><i class="ti ti-checkbox"></i> My checklist</a>
+      <a class="sb-link"><i class="ti ti-users"></i> My team</a>
+      <a class="sb-link"><i class="ti ti-book"></i> Resources</a>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-section">
+      <div class="sb-label">Onboarding Phases</div>
+      <div class="phase-item done"><div class="pi-dot done"></div><span class="pi-label">Pre-Day 1: Prepare</span></div>
+      <div class="phase-item done"><div class="pi-dot done"></div><span class="pi-label">Day 1: Welcome</span></div>
+      <div class="phase-item done"><div class="pi-dot done"></div><span class="pi-label">Days 2-5: Orientation</span></div>
+      <div class="phase-item current"><div class="pi-dot current"></div><span class="pi-label">Days 6-30: First 30 Days</span></div>
+      <div class="phase-item"><div class="pi-dot"></div><span class="pi-label">Days 31-60: Settling In</span></div>
+      <div class="phase-item"><div class="pi-dot"></div><span class="pi-label">Days 61-90: Finalize</span></div>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-section">
+      <div class="sb-label">Progress</div>
+      <div class="progress-block">
+        <div class="donut-row">
+          <svg width="52" height="52" viewBox="0 0 52 52" style="flex-shrink:0">
+            <circle cx="26" cy="26" r="20" fill="none" stroke="#E5E7EB" stroke-width="6"/>
+            <circle id="donut-ring" cx="26" cy="26" r="20" fill="none" stroke="#004487" stroke-width="6" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="62.8" transform="rotate(-90 26 26)" style="transition:stroke-dashoffset 0.5s"/>
+          </svg>
+          <div>
+            <div class="donut-pct" id="pct-display">50%</div>
+            <div class="donut-sub" id="tasks-display">9 of 18</div>
+          </div>
+        </div>
+        <div id="phase-bars"></div>
+      </div>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-section">
+      <div class="sb-label">Deploy options</div>
+      <div style="padding:4px 16px 8px">
+        <div class="deploy-item"><div class="deploy-dot"></div> SharePoint intranet</div>
+        <div class="deploy-item"><div class="deploy-dot"></div> Teams tab</div>
+        <div class="deploy-item"><div class="deploy-dot"></div> Power Apps embedded</div>
+        <div class="deploy-item"><div class="deploy-dot"></div> HRIS / Workday link</div>
+      </div>
+    </div>
+  </div>
 
-    <!-- Onboarding Hub -->
-    <a class="demo-card" href="emerson_onboarding_hub_demo.html">
-      <div class="demo-thumb thumb-onboard" style="padding:0">
-        <div style="display:flex;width:100%;height:100%">
-          <div style="width:30%;background:#002a50;padding:10px 8px;display:flex;flex-direction:column;gap:5px">
-            <div style="font-size:7px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,0.3);margin-bottom:4px">NAVIGATION</div>
-            <div style="display:flex;align-items:center;gap:4px;padding:4px 5px;background:rgba(255,255,255,0.12);border-radius:3px">
-              <div style="width:5px;height:5px;border-radius:50%;background:#00796B"></div>
-              <div style="height:3px;width:55%;background:rgba(255,255,255,0.6);border-radius:1px"></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:4px;padding:4px 5px">
-              <div style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.2)"></div>
-              <div style="height:3px;width:45%;background:rgba(255,255,255,0.2);border-radius:1px"></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:4px;padding:4px 5px">
-              <div style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.2)"></div>
-              <div style="height:3px;width:50%;background:rgba(255,255,255,0.2);border-radius:1px"></div>
-            </div>
-            <div style="height:1px;background:rgba(255,255,255,0.1);margin:3px 0"></div>
-            <div style="font-size:7px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,0.25)">90-DAY PHASES</div>
-            <div style="display:flex;align-items:center;gap:4px;padding:2px 0">
-              <div style="width:5px;height:5px;border-radius:50%;background:#00796B"></div>
-              <div style="height:2px;width:50%;background:rgba(255,255,255,0.25);border-radius:1px"></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:4px;padding:2px 0">
-              <div style="width:5px;height:5px;border-radius:50%;background:#00796B"></div>
-              <div style="height:2px;width:60%;background:rgba(255,255,255,0.25);border-radius:1px"></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:4px;padding:2px 0">
-              <div style="width:7px;height:7px;border-radius:50%;background:#004487"></div>
-              <div style="height:2px;width:55%;background:rgba(255,255,255,0.5);border-radius:1px"></div>
-            </div>
-            <div style="height:1px;background:rgba(255,255,255,0.1);margin:3px 0"></div>
-            <div style="display:flex;align-items:center;gap:6px;margin-top:2px">
-              <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="3"/><circle cx="12" cy="12" r="8" fill="none" stroke="#00796B" stroke-width="3" stroke-linecap="round" stroke-dasharray="50.3" stroke-dashoffset="25" transform="rotate(-90 12 12)"/></svg>
-              <div><div style="font-size:10px;font-weight:700;color:white">50%</div><div style="font-size:7px;color:rgba(255,255,255,0.35)">complete</div></div>
-            </div>
-          </div>
-          <div style="flex:1;background:#F9FAFB;padding:10px">
-            <div style="background:white;border:1px solid #E5E7EB;border-radius:5px;padding:6px 8px;margin-bottom:6px;display:flex;align-items:center;gap:7px">
-              <div style="width:18px;height:18px;border-radius:5px;background:#004487;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:white;flex-shrink:0">J</div>
-              <div style="flex:1"><div style="height:3px;background:#111827;border-radius:1px;width:55%;margin-bottom:3px"></div><div style="height:2px;background:#E5E7EB;border-radius:1px;width:70%"></div></div>
-              <div style="text-align:right"><div style="font-size:11px;font-weight:700;color:#004487;line-height:1">12</div><div style="font-size:6px;color:#9CA3AF">Day</div></div>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px">
-              <div style="background:white;border:1px solid #E5E7EB;border-radius:5px;padding:6px 7px">
-                <div style="height:3px;background:#004487;border-radius:1px;width:40%;margin-bottom:5px"></div>
-                <div style="display:flex;align-items:center;gap:4px;margin-bottom:3px">
-                  <div style="width:8px;height:8px;border-radius:2px;background:#00796B;display:flex;align-items:center;justify-content:center;font-size:6px;color:white;flex-shrink:0">✓</div>
-                  <div style="height:2px;background:#E5E7EB;border-radius:1px;flex:1"></div>
-                </div>
-                <div style="display:flex;align-items:center;gap:4px;margin-bottom:3px">
-                  <div style="width:8px;height:8px;border-radius:2px;border:1px solid #E5E7EB;flex-shrink:0"></div>
-                  <div style="height:2px;background:#E5E7EB;border-radius:1px;flex:1"></div>
-                </div>
-                <div style="display:flex;align-items:center;gap:4px">
-                  <div style="width:8px;height:8px;border-radius:2px;border:1px solid #E5E7EB;flex-shrink:0"></div>
-                  <div style="height:2px;background:#E5E7EB;border-radius:1px;flex:1"></div>
-                </div>
-                <div style="margin-top:4px;display:flex;gap:2px">
-                  <div style="padding:1px 4px;background:#FFF3E0;border-radius:2px;font-size:6px;color:#B85C00;font-weight:600">triggers mentor</div>
-                </div>
-              </div>
-              <div style="background:white;border:1px solid #E5E7EB;border-radius:5px;padding:6px 7px">
-                <div style="height:3px;background:#004487;border-radius:1px;width:40%;margin-bottom:5px"></div>
-                <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px">
-                  <div style="width:14px;height:14px;border-radius:4px;background:#004487;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:white;flex-shrink:0">SC</div>
-                  <div><div style="height:3px;background:#111827;border-radius:1px;width:30px;margin-bottom:2px"></div><div style="height:2px;background:#E5E7EB;border-radius:1px;width:24px"></div></div>
-                </div>
-                <div style="display:flex;align-items:center;gap:5px">
-                  <div style="width:14px;height:14px;border-radius:4px;background:#00796B;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:white;flex-shrink:0">MW</div>
-                  <div><div style="height:3px;background:#111827;border-radius:1px;width:30px;margin-bottom:2px"></div><div style="height:2px;background:#E5E7EB;border-radius:1px;width:24px"></div></div>
-                </div>
-                <div style="margin-top:5px;padding:3px 5px;background:#004487;border-radius:3px;font-size:6px;color:white;font-weight:600;width:fit-content">Schedule 1:1</div>
-              </div>
-            </div>
-            <div style="background:white;border:1px solid #E5E7EB;border-radius:5px;padding:6px 7px">
-              <div style="height:3px;background:#004487;border-radius:1px;width:35%;margin-bottom:5px"></div>
-              <div style="display:flex;align-items:center;gap:3px;padding:3px 0;border-bottom:1px solid #F3F4F6">
-                <div style="width:6px;height:6px;border-radius:50%;background:#00796B;flex-shrink:0"></div>
-                <div style="height:2px;background:#E5E7EB;border-radius:1px;flex:1"></div>
-                <div style="font-size:6px;color:#9CA3AF">4/4</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:3px;padding:3px 0;border-bottom:1px solid #F3F4F6">
-                <div style="width:6px;height:6px;border-radius:50%;background:#004487;flex-shrink:0"></div>
-                <div style="height:2px;background:#E5E7EB;border-radius:1px;flex:1"></div>
-                <div style="font-size:6px;color:#9CA3AF">3/5</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:3px;padding:3px 0">
-                <div style="width:6px;height:6px;border-radius:50%;background:#9CA3AF;flex-shrink:0"></div>
-                <div style="height:2px;background:#E5E7EB;border-radius:1px;flex:1"></div>
-                <div style="font-size:6px;color:#9CA3AF">0/6</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="demo-card-body">
-        <div class="demo-tag tag-onboard">New Hire Onboarding</div>
-        <div class="demo-card-title">People Hub | Onboarding</div>
-        <div class="demo-card-desc">Explore a 90-day onboarding experience that coordinates new employee, manager, and mentor views. Uses trigger-based notifications to track progress and send reminders at key milestones.</div>
-        <div class="demo-features">
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> Interactive 90-day checklist with live progress tracking</div>
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> Trigger system fires Teams messages at milestones</div>
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> Three role views: new hire, manager, mentor</div>
-        </div>
-        <div class="demo-card-footer">
-          <div class="demo-views">
-            <span class="view-chip">New hire</span>
-            <span class="view-chip">Manager</span>
-            <span class="view-chip">Mentor</span>
-          </div>
-          <div class="launch-btn">Open</div>
-        </div>
-      </div>
-    </a>
+  <!-- Main -->
+  <div class="main">
 
-    <!-- Rising Leaders -->
-    <a class="demo-card" href="emerson_rising_leaders_demo.html">
-      <div class="demo-thumb thumb-rlp" style="padding:0">
-        <div style="display:flex;width:100%;height:100%">
-          <div style="width:30%;background:#002a50;padding:10px 8px;display:flex;flex-direction:column;gap:5px">
-            <div style="font-size:7px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,0.3);margin-bottom:4px">PROGRAM PHASES</div>
-            <div style="display:flex;align-items:center;gap:4px;padding:3px 0">
-              <div style="width:7px;height:7px;border-radius:50%;background:#004487;flex-shrink:0"></div>
-              <div style="height:2px;width:50%;background:rgba(255,255,255,0.6);border-radius:1px"></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:4px;padding:3px 0">
-              <div style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.2);flex-shrink:0"></div>
-              <div style="height:2px;width:40%;background:rgba(255,255,255,0.2);border-radius:1px"></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:4px;padding:3px 0">
-              <div style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.1);flex-shrink:0"></div>
-              <div style="height:2px;width:55%;background:rgba(255,255,255,0.1);border-radius:1px"></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:4px;padding:3px 0">
-              <div style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.1);flex-shrink:0"></div>
-              <div style="height:2px;width:45%;background:rgba(255,255,255,0.1);border-radius:1px"></div>
-            </div>
-            <div style="height:1px;background:rgba(255,255,255,0.1);margin:3px 0"></div>
-            <div style="display:flex;align-items:center;gap:6px">
-              <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="3"/><circle cx="12" cy="12" r="8" fill="none" stroke="#00796B" stroke-width="3" stroke-linecap="round" stroke-dasharray="50.3" stroke-dashoffset="40" transform="rotate(-90 12 12)"/></svg>
-              <div><div style="font-size:10px;font-weight:700;color:white">20%</div><div style="font-size:7px;color:rgba(255,255,255,0.35)">complete</div></div>
-            </div>
-            <div style="height:1px;background:rgba(255,255,255,0.1);margin:3px 0"></div>
-            <div style="font-size:7px;color:rgba(255,255,255,0.3);font-weight:600">PROGRAM STAFF</div>
-            <div style="display:flex;align-items:center;gap:4px">
-              <div style="width:14px;height:14px;border-radius:4px;background:#004487;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:white;flex-shrink:0">RK</div>
-              <div style="height:2px;width:35px;background:rgba(255,255,255,0.25);border-radius:1px"></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:4px">
-              <div style="width:14px;height:14px;border-radius:4px;background:#00796B;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:white;flex-shrink:0">MT</div>
-              <div style="height:2px;width:35px;background:rgba(255,255,255,0.25);border-radius:1px"></div>
-            </div>
-          </div>
-          <div style="flex:1;background:#F9FAFB;padding:10px">
-            <div style="background:#FFF3E0;border:1px solid #F5D0A9;border-radius:5px;padding:5px 7px;margin-bottom:6px;display:flex;gap:5px;align-items:flex-start">
-              <div style="width:7px;height:7px;border-radius:50%;background:#B85C00;flex-shrink:0;margin-top:1px"></div>
-              <div style="height:2px;background:#F5D0A9;border-radius:1px;flex:1;margin-top:2px"></div>
-            </div>
-            <div style="background:white;border:1px solid #E5E7EB;border-radius:5px;padding:6px 7px;margin-bottom:6px">
-              <div style="height:3px;background:#004487;border-radius:1px;width:35%;margin-bottom:5px"></div>
-              <div style="display:flex;align-items:center;gap:4px;margin-bottom:3px">
-                <div style="width:8px;height:8px;border-radius:2px;border:1px solid #E5E7EB;flex-shrink:0"></div>
-                <div style="flex:1"><div style="height:2px;background:#E5E7EB;border-radius:1px;width:80%"></div></div>
-              </div>
-              <div style="display:flex;align-items:center;gap:4px;margin-bottom:3px">
-                <div style="width:8px;height:8px;border-radius:2px;border:1px solid #E5E7EB;flex-shrink:0"></div>
-                <div style="flex:1"><div style="height:2px;background:#E5E7EB;border-radius:1px;width:65%"></div></div>
-                <div style="padding:1px 3px;background:#FFF3E0;border-radius:2px;font-size:5px;color:#B85C00;font-weight:700;white-space:nowrap">notifies</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:4px">
-                <div style="width:8px;height:8px;border-radius:2px;border:1px solid #E5E7EB;flex-shrink:0"></div>
-                <div style="flex:1"><div style="height:2px;background:#E5E7EB;border-radius:1px;width:70%"></div></div>
-                <div style="padding:1px 3px;background:#FDE8E8;border-radius:2px;font-size:5px;color:#A4262C;font-weight:700;white-space:nowrap">deadline</div>
-              </div>
-            </div>
-            <div style="background:white;border:1px solid #E5E7EB;border-radius:5px;padding:6px 7px">
-              <div style="height:3px;background:#004487;border-radius:1px;width:40%;margin-bottom:5px"></div>
-              <div style="display:flex;align-items:center;gap:3px;padding:3px 0;border-bottom:1px solid #F3F4F6">
-                <div style="width:6px;height:6px;border-radius:50%;background:#8B6914;flex-shrink:0"></div>
-                <div style="height:2px;background:#E5E7EB;border-radius:1px;flex:1"></div>
-                <div style="font-size:6px;color:#9CA3AF">3/6</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:3px;padding:3px 0;border-bottom:1px solid #F3F4F6">
-                <div style="width:6px;height:6px;border-radius:50%;background:#004487;flex-shrink:0"></div>
-                <div style="height:2px;background:#E5E7EB;border-radius:1px;flex:1"></div>
-                <div style="font-size:6px;color:#9CA3AF">0/3</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:3px;padding:3px 0">
-                <div style="width:6px;height:6px;border-radius:50%;background:#9CA3AF;flex-shrink:0"></div>
-                <div style="height:2px;background:#E5E7EB;border-radius:1px;flex:1"></div>
-                <div style="font-size:6px;color:#9CA3AF">0/9</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="demo-card-body">
-        <div class="demo-tag tag-rlp">Leadership Development</div>
-        <div class="demo-card-title">Rising Leaders Program Hub</div>
-        <div class="demo-card-desc">Check out concepts for a programmatic hub that drives prework, in session activities, and between session learning.</div>
-        <div class="demo-features">
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> Phase-based checklist: Prework, Sessions, Between, Post</div>
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> LMS course tags and embedded action links</div>
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> Three role views: participant, program staff, exec</div>
-        </div>
-        <div class="demo-card-footer">
-          <div class="demo-views">
-            <span class="view-chip">Participant</span>
-            <span class="view-chip">Staff</span>
-            <span class="view-chip">Exec</span>
-          </div>
-          <div class="launch-btn">Open</div>
-        </div>
-      </div>
-    </a>
+    <!-- NEW HIRE VIEW -->
+    <div class="view-panel active" id="panel-new-hire">
 
-    <!-- Feedback Synthesis -->
-    <a class="demo-card" href="emerson_feedback_synthesis.html">
-      <div class="demo-thumb thumb-feedback">
-        <div class="t-split">
-          <div class="t-split-l">
-            <div style="font-size:7px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,0.3);margin-bottom:2px">LDD</div>
-            <div class="t-f-title">Feedback<br>Synthesis</div>
-            <div class="t-f-input"></div>
-            <div class="t-f-chip-row">
-              <div class="t-f-chip">IC3</div>
-              <div class="t-f-chip s">L2</div>
-              <div class="t-f-chip">L5</div>
+      <!-- What your new hire is learning right now -->
+      <div class="card" style="margin-bottom:16px;border-left:3px solid #004487">
+        <div class="card-header">
+          <div class="card-title"><i class="ti ti-bulb"></i> What your new hire is covering right now</div>
+          <span style="font-size:11px;color:var(--text-3);background:var(--blue-light);padding:2px 10px;border-radius:10px;font-weight:600">Days 6-30: First 30 Days</span>
+        </div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+            <div style="padding:10px 12px;background:var(--bg);border-radius:8px;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:700;color:var(--navy2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px">Strategic Context</div>
+              <div style="font-size:12px;color:var(--text-2);line-height:1.55">How their role connects to department strategy and Emerson's broader objectives.</div>
             </div>
-            <div class="t-f-input" style="height:28px"></div>
-            <div class="t-f-btn"></div>
+            <div style="padding:10px 12px;background:var(--bg);border-radius:8px;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:700;color:var(--navy2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px">Systems and Tools</div>
+              <div style="font-size:12px;color:var(--text-2);line-height:1.55">Role-specific platform access, workflows, and tools needed to operate independently.</div>
+            </div>
+            <div style="padding:10px 12px;background:var(--bg);border-radius:8px;border:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:700;color:var(--navy2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px">Compliance</div>
+              <div style="font-size:12px;color:var(--text-2);line-height:1.55">Protecting Privacy and Information Security tutorial due by end of Day 30.</div>
+            </div>
           </div>
-          <div class="t-split-r">
-            <div class="t-r-item" style="border-left-color:#00796B">
-              <div class="t-r-tag" style="background:#DBEAFE;width:55%"></div>
-              <div class="t-r-line"></div><div class="t-r-line" style="width:75%"></div>
-            </div>
-            <div class="t-r-item" style="border-left-color:#B85C00">
-              <div class="t-r-tag" style="background:#D1FAE5;width:45%"></div>
-              <div class="t-r-line"></div><div class="t-r-line" style="width:80%"></div>
-            </div>
-            <div class="t-r-item" style="border-left-color:#004487">
-              <div class="t-r-tag" style="background:#EDE9FE;width:40%"></div>
-              <div class="t-r-line"></div><div class="t-r-line" style="width:65%"></div>
-            </div>
+          <div style="margin-top:10px;font-size:12px;color:var(--text-3);padding:8px 12px;background:var(--amber-light);border-radius:6px;border:1px solid #F5D0A9">
+            <strong style="color:var(--amber)">Manager tip:</strong> Now is the time to discuss performance expectations and begin brainstorming goals. Benefits enrollment deadline is also approaching.
           </div>
         </div>
       </div>
-      <div class="demo-card-body">
-        <div class="demo-tag tag-talent">Talent Tool</div>
-        <div class="demo-card-title">Feedback Synthesis Tool</div>
-        <div class="demo-card-desc">Make sure your feedback aligns to the Success Model guidance for employees at any career level. Use this tool to draft feedback based on strengths, areas of opportunity, and development actions.</div>
-        <div class="demo-features">
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> Split-panel UI: dark input, light results</div>
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> Five capabilities · ten Korn Ferry competencies</div>
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> AI-powered output ready for live integration</div>
-        </div>
-        <div class="demo-card-footer">
-          <div class="demo-views">
-            <span class="view-chip">IC1–IC6</span>
-            <span class="view-chip">L1–L6</span>
-            <span class="view-chip">E1–E5+</span>
-          </div>
-          <div class="launch-btn">Open</div>
-        </div>
-      </div>
-    </a>
 
-    <!-- EMP Course -->
-    <a class="demo-card" href="emerson_management_process.html">
-      <div class="demo-thumb" style="background:#00796B;padding:0">
-        <div style="width:88%;background:white;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.2)">
-          <div style="background:#003B6F;padding:5px 8px;display:flex;align-items:center;justify-content:space-between">
-            <div style="font-size:8px;font-weight:700;color:white">Emerson Management Process</div>
-            <div style="display:flex;align-items:center;gap:4px">
-              <div style="font-size:7px;color:rgba(255,255,255,0.6)">Progress</div>
-              <div style="width:30px;height:3px;background:rgba(255,255,255,0.2);border-radius:2px;overflow:hidden"><div style="width:60%;height:100%;background:#0D9488;border-radius:2px"></div></div>
-              <div style="font-size:7px;color:white;font-weight:700">60%</div>
+      <div class="two-col">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-header"><div class="card-title"><i class="ti ti-star"></i> Up next for you</div></div>
+          <div class="card-body" id="today-tasks-list"></div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:12px">
+            <div class="card-header"><div class="card-title"><i class="ti ti-user"></i> Your manager</div></div>
+            <div class="card-body">
+              <div class="person-row">
+                <div class="person-avatar" style="background:var(--navy2)">SC</div>
+                <div><div class="person-name">Sarah Chen</div><div class="person-role">Senior Director, Operations</div></div>
+              </div>
+              <div class="person-rel">Sarah owns your onboarding milestones and 90-day goal alignment. She'll check in at day 30 and 60.</div>
+              <a class="action-link"><i class="ti ti-calendar" style="font-size:12px"></i> Schedule 1:1</a>
             </div>
           </div>
-          <div style="background:white;border-bottom:1px solid #E5E7EB;padding:0 6px;display:flex;gap:0">
-            <div style="padding:4px 6px;border-bottom:2px solid #003B6F;font-size:6px;font-weight:700;color:#003B6F;white-space:nowrap">Welcome</div>
-            <div style="padding:4px 6px;border-bottom:2px solid transparent;font-size:6px;color:#9CA3AF;white-space:nowrap">Value</div>
-            <div style="padding:4px 6px;border-bottom:2px solid transparent;font-size:6px;color:#9CA3AF;white-space:nowrap">Mgmt System</div>
-            <div style="padding:4px 6px;border-bottom:2px solid transparent;font-size:6px;color:#9CA3AF;white-space:nowrap">Annual Cycle</div>
-            <div style="padding:4px 6px;border-bottom:2px solid transparent;font-size:6px;color:#9CA3AF;white-space:nowrap">Culture</div>
-          </div>
-          <div style="padding:7px 8px">
-            <div style="background:#003B6F;border-radius:4px;padding:7px 8px;margin-bottom:5px">
-              <div style="font-size:7px;color:rgba(255,255,255,0.5);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px">Session Objectives</div>
-              <div style="height:5px;background:rgba(255,255,255,0.8);border-radius:1px;width:70%;margin-bottom:3px"></div>
-              <div style="height:3px;background:rgba(255,255,255,0.4);border-radius:1px;width:90%;margin-bottom:2px"></div>
-              <div style="height:3px;background:rgba(255,255,255,0.4);border-radius:1px;width:75%"></div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:3px">
-              <div style="display:flex;align-items:center;gap:4px;padding:3px 5px;background:#E8F2FA;border-radius:3px">
-                <div style="width:10px;height:10px;border-radius:50%;background:#003B6F;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:white;flex-shrink:0">1</div>
-                <div style="height:2px;background:#C5D8EE;border-radius:1px;flex:1"></div>
+          <div class="card">
+            <div class="card-header"><div class="card-title"><i class="ti ti-user-heart"></i> Your mentor</div></div>
+            <div class="card-body">
+              <div class="person-row">
+                <div class="person-avatar" style="background:var(--teal)">MW</div>
+                <div><div class="person-name">Marcus Webb</div><div class="person-role">Principal Analyst, Strategy</div></div>
               </div>
-              <div style="display:flex;align-items:center;gap:4px;padding:3px 5px;background:#E8F2FA;border-radius:3px">
-                <div style="width:10px;height:10px;border-radius:50%;background:#003B6F;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:white;flex-shrink:0">2</div>
-                <div style="height:2px;background:#C5D8EE;border-radius:1px;flex:1"></div>
-              </div>
-              <div style="display:flex;align-items:center;gap:4px;padding:3px 5px;background:#E8F2FA;border-radius:3px">
-                <div style="width:10px;height:10px;border-radius:50%;background:#003B6F;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:white;flex-shrink:0">3</div>
-                <div style="height:2px;background:#C5D8EE;border-radius:1px;flex:1"></div>
-              </div>
+              <div class="person-rel">Marcus will reach out via Teams after key milestones. Your go-to for culture and context questions.</div>
+              <a class="action-link"><i class="ti ti-message" style="font-size:12px"></i> Message mentor</a>
             </div>
           </div>
         </div>
       </div>
-      <div class="demo-card-body">
-        <div class="demo-tag tag-course">Course Module</div>
-        <div class="demo-card-title">Emerson Management Process</div>
-        <div class="demo-card-desc">Learn about the Emerson Management Process and how this value creation framework sets the cadence for operational excellence.</div>
-        <div class="demo-features">
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> 8 modules with progress tracking nav</div>
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> Interactive forum cascade map and pillar explorer</div>
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> Scenario exercises and 6-question knowledge check</div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="ti ti-checkbox"></i> My Onboarding Checklist</div>
+          <span id="checklist-count" style="font-size:12px;color:var(--text-3)">9 of 18 complete</span>
         </div>
-        <div class="demo-card-footer">
-          <div class="demo-views">
-            <span class="view-chip">~25 min</span>
-            <span class="view-chip">6 objectives</span>
-            <span class="view-chip">RLP Session 1</span>
-          </div>
-          <div class="launch-btn">Open</div>
-        </div>
+        <div id="checklist-body"></div>
       </div>
-    </a>
+    </div>
 
-    <!-- E.M. Merson Case Studies -->
-    <a class="demo-card" href="em_case_studies.html">
-      <div class="demo-thumb thumb-merco" style="height:140px;padding:0">
-        <div style="display:flex;width:100%;height:100%">
-          <!-- sidebar -->
-          <div style="width:18%;background:#12193a;padding:10px 8px;display:flex;flex-direction:column;gap:5px">
-            <div style="font-size:6px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,0.25);margin-bottom:4px">NAVIGATION</div>
-            <div style="display:flex;align-items:center;gap:4px;padding:3px 5px">
-              <div style="width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.2)"></div>
-              <div style="height:2px;width:55%;background:rgba(255,255,255,0.15);border-radius:1px"></div>
+    <!-- MANAGER VIEW -->
+    <div class="view-panel" id="panel-manager">
+      <div style="margin-bottom:18px">
+        <div style="font-size:20px;font-weight:700;letter-spacing:-0.3px;margin-bottom:3px">Jordan Park: Onboarding Status</div>
+        <div style="font-size:13px;color:var(--text-3)">Day 12 of 90 · Days 6-30: First 30 Days · On track</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-num">12</div><div class="stat-label">Days elapsed</div></div>
+        <div class="stat-box"><div class="stat-num" id="mgr-done">9</div><div class="stat-label">Tasks complete</div></div>
+        <div class="stat-box"><div class="stat-num" id="mgr-open">9</div><div class="stat-label">Remaining</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:var(--amber)">1</div><div class="stat-label">Deadlines upcoming</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><i class="ti ti-bell"></i> Milestone alerts</div></div>
+        <div class="card-body" style="padding-top:8px">
+          <div class="alert-item"><div class="alert-dot done"></div><div><div class="alert-title">Completed IT onboarding &amp; device setup</div><div class="alert-sub">Day 1 · No action needed</div></div></div>
+          <div class="alert-item"><div class="alert-dot done"></div><div><div class="alert-title">Completed onboarding hub tour</div><div class="alert-sub">Day 1 · Mentor trigger fired: Marcus notified via Teams</div></div></div>
+          <div class="alert-item"><div class="alert-dot done"></div><div><div class="alert-title">Met mentor: intro sync scheduled</div><div class="alert-sub">Day 3 · Trigger fired: Marcus notified</div></div></div>
+          <div class="alert-item"><div class="alert-dot pending"></div><div><div class="alert-title" style="color:var(--amber)">Benefits enrollment deadline approaching</div><div class="alert-sub">Due by Day 30 · 18 days remaining</div></div></div>
+          <div class="alert-item"><div class="alert-dot pending"></div><div><div class="alert-title" style="color:var(--text-3)">1:1 with manager not yet scheduled</div><div class="alert-sub">Day 6–30 task · Recommend reaching out this week</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><i class="ti ti-message-dots"></i> Manager nudge scripts</div></div>
+        <div class="card-body">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:12px">AI-generated check-in questions based on Jordan's progress <span class="ai-chip"><i class="ti ti-sparkles" style="font-size:10px"></i> Power Automate</span></div>
+          <div class="nudge-card"><div class="nudge-timing">Use this week (Day 12-14)</div><div class="nudge-q">"Now that you've had a chance to meet the team, which relationships feel most natural so far: and are there any gaps you'd like help bridging?"</div></div>
+          <div class="nudge-card"><div class="nudge-timing">Day 20–25 · Pre-benefits deadline</div><div class="nudge-q">"Have you had a chance to look through the benefits enrollment options? Happy to connect you with HR if you have questions before the Day 30 deadline."</div></div>
+          <div class="nudge-card"><div class="nudge-timing">Day 28-30 · 30-day check-in</div><div class="nudge-q">"As we hit the one-month mark: what's clicked faster than expected, and what still feels unclear about how we operate?"</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENTOR VIEW -->
+    <div class="view-panel" id="panel-mentor">
+      <div style="margin-bottom:18px">
+        <div style="font-size:20px;font-weight:700;letter-spacing:-0.3px;margin-bottom:3px">Marcus: Your Mentee, Jordan Park</div>
+        <div style="font-size:13px;color:var(--text-3)">The system alerts you when Jordan completes a milestone that benefits from your perspective. No tracking needed.</div>
+      </div>
+      <div class="two-col" style="margin-bottom:16px">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-header"><div class="card-title"><i class="ti ti-check"></i> Triggers fired</div></div>
+          <div class="card-body" style="padding-top:8px">
+            <div class="alert-item"><div class="alert-dot done"></div><div><div class="alert-title">Completed onboarding hub tour</div><div class="alert-sub">Day 1 · Teams message sent</div></div></div>
+            <div class="alert-item"><div class="alert-dot done"></div><div><div class="alert-title">Reviewed company history &amp; mission</div><div class="alert-sub">Day 2 · Teams message sent</div></div></div>
+            <div class="alert-item"><div class="alert-dot done"></div><div><div class="alert-title">Met mentor: intro sync complete</div><div class="alert-sub">Day 3 · Teams message sent</div></div></div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <div class="card-header"><div class="card-title"><i class="ti ti-clock"></i> Pending triggers</div></div>
+          <div class="card-body" style="padding-top:6px">
+            <div class="trigger-pend">
+              <div class="tp-label">Waiting</div>
+              <div class="tp-text">Jordan completes "Review Company Operating Model": trigger will fire with suggested questions.</div>
+              <button class="sim-btn" onclick="simulateTrigger()">Simulate trigger →</button>
             </div>
-            <div style="display:flex;align-items:center;gap:4px;padding:3px 5px;background:rgba(255,255,255,0.1);border-radius:3px">
-              <div style="width:4px;height:4px;border-radius:50%;background:#1DB1DE"></div>
-              <div style="height:2px;width:60%;background:rgba(255,255,255,0.5);border-radius:1px"></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:4px;padding:3px 5px">
-              <div style="width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.2)"></div>
-              <div style="height:2px;width:50%;background:rgba(255,255,255,0.15);border-radius:1px"></div>
-            </div>
-            <div style="height:1px;background:rgba(255,255,255,0.08);margin:4px 0"></div>
-            <div style="font-size:6px;color:rgba(255,255,255,0.25);font-weight:600">PHASES</div>
-            <div style="display:flex;align-items:center;gap:3px;padding:2px 0">
-              <div style="width:4px;height:4px;border-radius:50%;background:#059669"></div>
-              <div style="height:1px;width:40%;background:rgba(255,255,255,0.2);border-radius:1px"></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:3px;padding:2px 0">
-              <div style="width:5px;height:5px;border-radius:50%;background:#1DB1DE"></div>
-              <div style="height:1px;width:50%;background:rgba(255,255,255,0.4);border-radius:1px"></div>
+            <div class="trigger-pend">
+              <div class="tp-label">Waiting</div>
+              <div class="tp-text">Jordan completes "Values in Action deep dive": trigger will fire with reflection prompts.</div>
             </div>
           </div>
-          <!-- main content -->
-          <div style="flex:1;background:#F8F9FC;padding:10px 14px">
-            <!-- case cards row -->
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-bottom:8px">
-              <!-- Day 1 locked -->
-              <div style="background:white;border:1px solid #E5E7EB;border-radius:5px;overflow:hidden;opacity:0.5">
-                <div style="background:#E5E7EB;padding:4px 6px;display:flex;align-items:center;gap:4px">
-                  <div style="font-size:6px;color:#9CA3AF;font-weight:700">DAY 1</div>
-                  <div style="margin-left:auto;font-size:8px">🔒</div>
-                </div>
-                <div style="padding:5px 6px">
-                  <div style="height:3px;background:#D1D5DB;border-radius:1px;width:80%;margin-bottom:3px"></div>
-                  <div style="height:2px;background:#E5E7EB;border-radius:1px;width:60%"></div>
-                </div>
-              </div>
-              <!-- Day 2 locked -->
-              <div style="background:white;border:1px solid #E5E7EB;border-radius:5px;overflow:hidden;opacity:0.5">
-                <div style="background:#E5E7EB;padding:4px 6px;display:flex;align-items:center;gap:4px">
-                  <div style="font-size:6px;color:#9CA3AF;font-weight:700">DAY 2</div>
-                  <div style="margin-left:auto;font-size:8px">🔒</div>
-                </div>
-                <div style="padding:5px 6px">
-                  <div style="height:3px;background:#D1D5DB;border-radius:1px;width:75%;margin-bottom:3px"></div>
-                  <div style="height:2px;background:#E5E7EB;border-radius:1px;width:55%"></div>
-                </div>
-              </div>
-              <!-- Day 3 unlocked / active -->
-              <div style="background:white;border:1px solid #004B8D;border-radius:5px;overflow:hidden;box-shadow:0 1px 6px rgba(0,75,141,0.15)">
-                <div style="background:#004B8D;padding:4px 6px;display:flex;align-items:center;gap:4px">
-                  <div style="font-size:6px;color:rgba(255,255,255,0.7);font-weight:700">DAY 3</div>
-                  <div style="margin-left:auto;padding:1px 4px;background:rgba(255,255,255,0.15);border-radius:3px;font-size:5px;color:white;font-weight:700">NEW</div>
-                </div>
-                <div style="padding:5px 6px">
-                  <div style="height:3px;background:#1B2552;border-radius:1px;width:85%;margin-bottom:3px"></div>
-                  <div style="height:2px;background:#C9F0FF;border-radius:1px;width:65%"></div>
-                </div>
-              </div>
-              <!-- Day 4 locked -->
-              <div style="background:white;border:1px solid #E5E7EB;border-radius:5px;overflow:hidden;opacity:0.5">
-                <div style="background:#E5E7EB;padding:4px 6px;display:flex;align-items:center;gap:4px">
-                  <div style="font-size:6px;color:#9CA3AF;font-weight:700">DAY 4</div>
-                  <div style="margin-left:auto;font-size:8px">🔒</div>
-                </div>
-                <div style="padding:5px 6px">
-                  <div style="height:3px;background:#D1D5DB;border-radius:1px;width:70%;margin-bottom:3px"></div>
-                  <div style="height:2px;background:#E5E7EB;border-radius:1px;width:50%"></div>
-                </div>
-              </div>
-            </div>
-            <!-- 9-box mini preview -->
-            <div style="background:white;border:1px solid #E5E7EB;border-radius:5px;padding:6px 8px;display:flex;align-items:center;gap:8px">
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;width:48px;height:36px;flex-shrink:0">
-                <div style="background:#EBF7FC;border-radius:1px"></div>
-                <div style="background:#C9F0FF;border-radius:1px"></div>
-                <div style="background:#75D3EB;border-radius:1px;display:flex;align-items:center;justify-content:center"><div style="width:4px;height:4px;border-radius:50%;background:#1B2552"></div></div>
-                <div style="background:#F5F5F5;border-radius:1px"></div>
-                <div style="background:#EBEBEB;border-radius:1px;display:flex;align-items:center;justify-content:center"><div style="width:4px;height:4px;border-radius:50%;background:#004B8D"></div></div>
-                <div style="background:#D6E8F5;border-radius:1px;display:flex;align-items:center;justify-content:center"><div style="width:4px;height:4px;border-radius:50%;background:#533AB7"></div></div>
-                <div style="background:#FEF3F2;border-radius:1px"></div>
-                <div style="background:#FDE8E8;border-radius:1px"></div>
-                <div style="background:#FDDCDC;border-radius:1px"></div>
-              </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><i class="ti ti-brand-teams"></i> Teams thread: Mentor touchpoints</div></div>
+        <div class="card-body">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:12px">Messages sent to your Teams DM when a trigger fires <span class="ai-chip"><i class="ti ti-sparkles" style="font-size:10px"></i> Power Automate</span></div>
+          <div class="teams-sim" id="teams-thread">
+            <div class="teams-hdr">Onboarding Bot · Mentor Touchpoints</div>
+            <div class="teams-msg">
+              <div class="teams-av" style="background:var(--navy2)">OB</div>
               <div>
-                <div style="font-size:7px;font-weight:700;color:#1B2552;margin-bottom:2px">Talent calibration</div>
-                <div style="height:2px;background:#E5E7EB;border-radius:1px;width:80px;margin-bottom:2px"></div>
-                <div style="height:2px;background:#E5E7EB;border-radius:1px;width:60px"></div>
+                <span class="teams-name">Onboarding Bot</span><span class="teams-time"> · Day 1</span>
+                <div class="teams-body"><strong>Jordan completed the onboarding hub tour.</strong> First look at how the next 90 days are structured.<br><br><strong>Suggested questions:</strong><ul><li>What feels different about this structure vs. how you've been onboarded before?</li><li>Is there a phase that already makes you feel more or less ready?</li><li>Any questions you'd want to flag before Day 5?</li></ul><strong>Your role:</strong> Set the tone. Jordan should leave the intro sync feeling like they have a real partner: not just a name on a list.</div>
               </div>
-              <div style="margin-left:auto;padding:2px 6px;background:#1B2552;border-radius:3px;font-size:6px;color:white;font-weight:700">AI feedback</div>
+            </div>
+            <div class="teams-msg">
+              <div class="teams-av" style="background:var(--navy2)">OB</div>
+              <div>
+                <span class="teams-name">Onboarding Bot</span><span class="teams-time"> · Day 3</span>
+                <div class="teams-body"><strong>Jordan reviewed company history &amp; mission.</strong> Good territory to explore together.<br><br><strong>Suggested questions:</strong><ul><li>What surprised you most about where Emerson started vs. where it is now?</li><li>Is there a part of the mission that already feels personally relevant?</li></ul></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="demo-card-body">
-        <div class="demo-tag tag-case">Case Simulation</div>
-        <div class="demo-card-title">E.M. Merson Controls — Case Studies</div>
-        <div class="demo-card-desc">Navigate a fictional leadership team across four interconnected cases. Each case unlocks after facilitation and surfaces a new dimension of the same situation — from a committed number that hasn't traveled upward to an org review with a bias trap built in.</div>
-        <div class="demo-features">
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> Four cases across Days 1–4, each accessible directly from the left navigation</div>
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> Emerson 9-box talent calibration with three-stage assessment and persona-level feedback</div>
-          <div class="demo-feature"><div style="width:5px;height:5px;border-radius:50%;background:#00796B;flex-shrink:0;margin-top:4px"></div> Live interactions: reflection prompts, succession gap analysis, talent calibration</div>
-        </div>
-        <div class="demo-card-footer">
-          <div class="demo-views">
-            <span class="view-chip">Session 1</span>
-            <span class="view-chip">Rising Leaders Program</span>
-            <span class="view-chip">AI-powered</span>
-          </div>
-          <div class="launch-btn">Open</div>
-        </div>
-      </div>
-    </a>
-
-    <a class="demo-card" href="Leadership%20Ascent.html">
-      <div class="demo-thumb" style="background:#1f4d3a">
-        <svg viewBox="0 0 400 160" style="width:100%;height:100%">
-          <path d="M0,140 L110,55 L160,100 L210,65 L400,140 Z" fill="#bcd2c2" opacity="0.9"/>
-          <path d="M0,150 L80,90 L140,130 L190,95 L400,150 Z" fill="#9bc2ab" opacity="0.85"/>
-          <circle cx="160" cy="100" r="4" fill="#1DB1DE"/>
-        </svg>
-      </div>
-      <div class="demo-card-body">
-        <div class="demo-tag tag-coming">Work in Progress</div>
-        <div class="demo-card-title">Leadership Ascent</div>
-        <div class="demo-card-desc">A scroll-driven climb through the program's tiers — from open-enrollment entry points to leadership levels reached by nomination. Visualizes the path upward as participants progress through the curriculum.</div>
-        <div class="demo-card-footer">
-          <div class="demo-views">
-            <span class="view-chip">Concept</span>
-            <span class="view-chip">Program Architecture</span>
-          </div>
-          <div class="launch-btn-ghost">Preview WIP</div>
-        </div>
-      </div>
-    </a>
-
-    <!-- Placeholder -->
-    <div class="demo-card placeholder">
-      <div class="demo-card-body" style="padding:22px 22px 22px;justify-content:center">
-        <div class="demo-tag tag-coming">In design</div>
-        <div class="demo-card-title" style="color:var(--text-3)">More coming soon</div>
-        <div class="demo-card-desc" style="margin-bottom:0">Space reserved for the next experience prototype. Designs in progress.</div>
-      </div>
     </div>
 
   </div>
 </div>
 
-<!-- About -->
-<div class="about">
-  <div class="about-inner">
-    <div>
-      <div class="about-label">About this space</div>
-      <div class="about-title">Prototypes, not promises.</div>
-      <div class="about-text">Everything here is a preview. Simulated environments are built to look and feel real so you can experience the interaction as a user. These prototypes provide a safe place to test function and reaction before any production development begins.</div>
+<!-- CEO Modal -->
+<div class="modal-overlay" id="ceo-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-eyebrow">From the Desk of the CEO</div>
+      <h2>Welcome to Emerson, Jordan.</h2>
     </div>
-    <div class="about-right">
-      <div class="about-item">
-        <div style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.5);flex-shrink:0;margin-top:6px"></div>
-        <div>
-          <div class="about-item-title">Fully interactive</div>
-          <div class="about-item-desc">No mockups. Real HTML/CSS/JS running in your browser. You can click everything.</div>
-        </div>
-      </div>
-      <div class="about-item">
-        <div style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.5);flex-shrink:0;margin-top:6px"></div>
-        <div>
-          <div class="about-item-title">Role views built in</div>
-          <div class="about-item-desc">Program hubs provide a multi-user view so you can see what each role sees. In production, permissions would be granted by SharePoint user recognition.</div>
-        </div>
-      </div>
-      <div class="about-item">
-        <div style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.5);flex-shrink:0;margin-top:6px"></div>
-        <div>
-          <div class="about-item-title">Production-ready architecture</div>
-          <div class="about-item-desc">Every component has a named production counterpart. In a real world setting, these prototypes would be driven by SPFx web parts, Power Automate flows, AI Builder integrations, or LMS SCORM packages.</div>
-        </div>
+    <div class="modal-body">
+      <p>Today marks the beginning of something meaningful, for you and for us. You were chosen because of what you bring to this organization, and we're genuinely glad you're here.</p>
+      <p>Your manager, <strong>Sarah Chen</strong>, and your mentor, <strong>Marcus Webb</strong>, are already looking forward to working alongside you. This hub will guide your first 90 days: one step at a time.</p>
+      <p style="font-style:italic">Make it count. We're building something that matters.</p>
+      <p style="font-size:12px;color:var(--text-3);margin-top:6px"> Lal Karsanbhai, CEO</p>
+      <div class="modal-actions">
+        <button class="btn-sec" onclick="document.getElementById('ceo-modal').style.display='none'">Skip tour</button>
+        <button class="btn-pri" onclick="startTour()">Start site tour →</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Footer -->
-<div class="footer">
-  <div class="footer-left">LDD Demo Space · For internal review only</div>
-  <div class="footer-right">
-    <div class="footer-chip">Design previews</div>
-    <div class="footer-chip">tinpigprod.github.io/Emerson</div>
+<!-- Site tour tooltip -->
+<div class="tour-tip" id="tour-tip" role="dialog" aria-live="polite">
+  <div class="tour-count" id="tour-count"></div>
+  <div class="tour-title" id="tour-title"></div>
+  <div class="tour-text" id="tour-text"></div>
+  <div class="tour-actions">
+    <button onclick="endTour()">End tour</button>
+    <button onclick="tourStep(-1)" id="tour-prev">Back</button>
+    <button class="primary" onclick="tourStep(1)" id="tour-next">Next →</button>
   </div>
 </div>
 
+<!-- Toast -->
+<div class="toast" id="toast">
+  <div class="toast-title">✓ Mentor trigger fired</div>
+  <div class="toast-body" id="toast-body">Jordan completed a milestone. Marcus has been notified via Teams.</div>
+  <a class="toast-link" onclick="switchViewByName('mentor');hideToast()">View mentor Teams thread →</a>
+</div>
+
+<script>
+const phases=[
+  {id:'p1',label:'Day 1: Welcome',tasks:[
+    {id:'t1',name:'Complete IT onboarding and device setup',done:true},
+    {id:'t2',name:'Review benefits overview and enrollment timeline',done:true},
+    {id:'t3',name:'Complete onboarding hub tour',done:true,trigger:true},
+    {id:'t4',name:'Introduce yourself in team channel',done:true},
+  ]},
+  {id:'p2',label:'Days 2-5: Orientation',tasks:[
+    {id:'t5',name:'Review company history and mission',done:true,trigger:true},
+    {id:'t6',name:'Meet your mentor: schedule intro sync',done:true,trigger:true},
+    {id:'t7',name:'Review Company Operating Model',done:false,trigger:true},
+    {id:'t8',name:'Complete Values in Action deep dive',done:false,trigger:true},
+    {id:'t9',name:'Complete systems access setup',done:true},
+  ]},
+  {id:'p3',label:'Days 6-30: First 30 Days',tasks:[
+    {id:'t10',name:'Schedule recurring 1:1 with manager',done:false},
+    {id:'t11',name:'Set up meetings with immediate team members',done:false},
+    {id:'t12',name:'Complete role-specific onboarding modules',done:false},
+    {id:'t13',name:'Complete assigned role-specific training',done:false},
+    {id:'t14',name:'Submit first contribution',done:false},
+    {id:'t15',name:'Complete benefits enrollment',done:false,deadline:true},
+  ]},
+  {id:'p4',label:'Days 31-60: Settling In',tasks:[
+    {id:'t16',name:'Schedule meetings with cross-functional collaborators',done:false},
+    {id:'t17',name:'Meet with manager to align on 90-day goals',done:false},
+    {id:'t18',name:'Complete 30-day check-in survey',done:false},
+  ]},
+  {id:'p5',label:'Days 61-90: Finalize',tasks:[
+    {id:'t19',name:'Complete all outstanding role-specific training',done:false},
+    {id:'t20',name:'Finalize goals in performance system',done:false},
+  ]}
+];
+const todayIds=['t13','t9','t16'];
+const allTasks=()=>phases.flatMap(p=>p.tasks);
+const PHASE_COLORS=['#5B21B6','#004487','#285F9A','#00796B','#B85C00','#9CA3AF'];
+
+function updateProgress(){
+  const done=allTasks().filter(t=>t.done).length,total=allTasks().length,pct=Math.round(done/total*100);
+  document.getElementById('pct-display').textContent=pct+'%';
+  document.getElementById('tasks-display').textContent=done+' of '+total;
+  document.getElementById('checklist-count').textContent=done+' of '+total+' complete';
+  const circ=2*Math.PI*20;
+  document.getElementById('donut-ring').setAttribute('stroke-dashoffset',(circ-pct/100*circ).toFixed(1));
+  const md=document.getElementById('mgr-done'),mo=document.getElementById('mgr-open');
+  if(md){md.textContent=done;mo.textContent=total-done;}
+  renderPhaseBars();
+}
+
+function renderPhaseBars(){
+  const c=document.getElementById('phase-bars');if(!c)return;
+  c.innerHTML=phases.map((p,i)=>{
+    const d=p.tasks.filter(t=>t.done).length,t=p.tasks.length,pct=Math.round(d/t*100),lbl=p.label.split(': ')[1]||p.label;
+    return`<div class="pbar-row"><div class="pbar-labels"><span>${lbl}</span><span>${d}/${t}</span></div><div class="pbar-track"><div class="pbar-fill ${d===t?'done':''}" style="width:${pct}%"></div></div></div>`;
+  }).join('');
+}
+
+function renderTodayTasks(){
+  const c=document.getElementById('today-tasks-list');
+  c.innerHTML=allTasks().filter(t=>todayIds.includes(t.id)).map(t=>`
+    <div class="task-item ${t.done?'done':''}" onclick="toggleTask('${t.id}')">
+      <div class="task-check ${t.done?'checked':''}">${t.done?'✓':''}</div>
+      <div><div class="task-name">${t.name}</div><div class="task-meta">
+        ${t.trigger?'<span class="trigger-tag"><i class="ti ti-bolt" style="font-size:10px"></i> triggers mentor</span>':''}
+        ${t.deadline?'<span class="deadline-tag">deadline Day 30</span>':''}
+      </div></div>
+    </div>`).join('');
+}
+
+function renderChecklist(){
+  const c=document.getElementById('checklist-body');
+  const openIdx=phases.findIndex(p=>p.tasks.some(t=>!t.done));
+  c.innerHTML=phases.map((p,pi)=>{
+    const d=p.tasks.filter(t=>t.done).length,isOpen=pi<=openIdx;
+    return`<div class="phase-group">
+      <div class="phase-toggle" onclick="togglePhase('ph-${p.id}',this)">
+        <div class="phase-pip" style="background:${PHASE_COLORS[pi]}"></div>
+        <span class="phase-toggle-label">${p.label}</span>
+        <span class="phase-count">${d} of ${p.tasks.length}</span>
+        <i class="ti ti-chevron-right phase-arrow ${isOpen?'open':''}"></i>
+      </div>
+      <div class="phase-tasks ${isOpen?'open':''}" id="ph-${p.id}">
+        ${p.tasks.map(t=>`<div class="checklist-task ${t.done?'done':''}" onclick="toggleTask('${t.id}')" id="ct-${t.id}">
+          <div class="task-check ${t.done?'checked':''}">${t.done?'✓':''}</div>
+          <div><div class="task-name">${t.name}</div><div class="task-meta">
+            ${t.trigger?'<span class="trigger-tag"><i class="ti ti-bolt" style="font-size:10px"></i> triggers mentor</span>':''}
+            ${t.deadline?'<span class="deadline-tag">deadline Day 30</span>':''}
+          </div></div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleTask(id){
+  const task=allTasks().find(t=>t.id===id);if(!task)return;
+  task.done=!task.done;
+  document.querySelectorAll('#ct-'+id).forEach(el=>{
+    el.classList.toggle('done',task.done);
+    const ch=el.querySelector('.task-check');ch.classList.toggle('checked',task.done);ch.textContent=task.done?'✓':'';
+  });
+  if(task.trigger&&task.done){
+    document.getElementById('toast-body').textContent=`Jordan completed "${task.name}". Marcus has been notified via Teams.`;
+    showToast();
+  }
+  updateProgress();renderTodayTasks();
+  phases.forEach(p=>{
+    const el=document.querySelector(`[onclick="togglePhase('ph-${p.id}',this)"] .phase-count`);
+    if(el)el.textContent=p.tasks.filter(t=>t.done).length+' of '+p.tasks.length;
+  });
+}
+
+function togglePhase(id,hdr){
+  const panel=document.getElementById(id),arrow=hdr.querySelector('.phase-arrow'),open=panel.classList.contains('open');
+  panel.classList.toggle('open',!open);arrow.classList.toggle('open',!open);
+}
+
+function switchView(view,btn){
+  document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+view).classList.add('active');
+  document.querySelectorAll('.proto-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+}
+
+function switchViewByName(view){
+  document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+view).classList.add('active');
+  const m={'new-hire':0,'manager':1,'mentor':2};
+  document.querySelectorAll('.proto-btn').forEach((b,i)=>b.classList.toggle('active',i===m[view]));
+}
+
+function showToast(){const t=document.getElementById('toast');t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(hideToast,5500);}
+function hideToast(){document.getElementById('toast').classList.remove('show');}
+
+function simulateTrigger(){
+  const thread=document.getElementById('teams-thread');
+  const m=document.createElement('div');m.className='teams-msg';
+  m.style.cssText='border-top:1px solid #2C2F35;padding-top:12px;margin-top:4px';
+  m.innerHTML=`<div class="teams-av" style="background:var(--teal)">OB</div>
+    <div><span class="teams-name">Onboarding Bot</span><span class="teams-time"> · Just now</span>
+    <div class="teams-body"><strong>Jordan completed "Review Company Operating Model."</strong><br><br>
+    <strong>Suggested questions:</strong><ul>
+    <li>Which part felt most different from how you've worked before?</li>
+    <li>Is there a part that still feels abstract given your background?</li>
+    <li>Where do you see your role connecting to how decisions get made here?</li>
+    </ul><strong>Your role:</strong> Don't just answer. Invite Jordan to form their own hypotheses.</div></div>`;
+  thread.appendChild(m);
+  document.getElementById('toast-body').textContent='Jordan completed "Review Company Operating Model". Marcus has been notified via Teams.';
+  showToast();
+}
+
+const TOUR=[
+  {sel:'.hero',title:'Your onboarding at a glance',text:'See your day count and current phase at the top of the page.'},
+  {sel:'.sidebar',title:'Navigation and progress',text:'Move between guidance, your checklist, your team, and resources. Phase progress is shown below the menu.'},
+  {sel:'#today-tasks-list',title:'Up next for you',text:'Today\'s tasks. Tasks marked "triggers mentor" notify Marcus in Teams when you complete them.'},
+  {sel:'#checklist-body',title:'Your full checklist',text:'Expand any phase to see every task. Click a task to mark it complete.'}
+];
+let tourIdx=0;
+function startTour(){
+  document.getElementById('ceo-modal').style.display='none';
+  document.getElementById('tour-tip').style.display='block';
+  tourIdx=0;showTourStep(1);
+}
+function endTour(){
+  document.getElementById('tour-tip').style.display='none';
+  document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));
+}
+function tourStep(dir){
+  const next=tourIdx+dir;
+  if(next<0)return;
+  if(next>=TOUR.length){endTour();return;}
+  showTourStep(dir,next);
+}
+function showTourStep(dir,target){
+  if(target!==undefined)tourIdx=target;
+  const s=TOUR[tourIdx];
+  const el=document.querySelector(s.sel);
+  if(!el||!el.offsetParent){
+    const step=dir||1;
+    const nxt=tourIdx+step;
+    if(nxt<0||nxt>=TOUR.length){endTour();return;}
+    tourIdx=nxt;return showTourStep(step);
+  }
+  document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));
+  el.classList.add('tour-hl');
+  el.scrollIntoView({block:'center',behavior:'smooth'});
+  document.getElementById('tour-count').textContent='Step '+(tourIdx+1)+' of '+TOUR.length;
+  document.getElementById('tour-title').textContent=s.title;
+  document.getElementById('tour-text').textContent=s.text;
+  document.getElementById('tour-prev').style.visibility=tourIdx===0?'hidden':'visible';
+  document.getElementById('tour-next').textContent=tourIdx===TOUR.length-1?'Finish':'Next →';
+}
+
+renderTodayTasks();renderChecklist();updateProgress();
+</script>
 </body>
 </html>
